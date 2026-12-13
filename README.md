@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/eticasai/eticas-audit/main/docs/eticas.png" width="150">
+  <img src="docs/eticas.png" width="150">
 </p>
 
 # ITACA: Bias & Audit Framework
@@ -8,28 +8,27 @@
 An open-source Python library designed for developers to calculate fairness metrics and assess bias in machine learning models. This library provides a comprehensive set of tools to ensure transparency, accountability, and ethical AI development.
 
 <p align="center">
-        <a href="https://github.com/eticasai/eticas-audit/releases">
-        <img alt="Github Notes" src="https://img.shields.io/github/v/release/eticasai/eticas-audit">
-    </a>
+        <a href="https://github.com/Eticas-AI/itaca/releases">
+        <img alt="Github Notes" src="https://img.shields.io/github/v/release/Eticas-AI/itaca">
     </a>
         <a href="https://pypi.org/project/eticas-audit/">
         <img alt="pipy" src="https://img.shields.io/pypi/v/eticas-audit">
     </a>
-    <a href="https://github.com/eticasai/eticas-audit/actions/workflows/lint.yml">
-        <img alt="CI" src="https://github.com/eticasai/eticas-audit/actions/workflows/lint.yml/badge.svg">
+    <a href="https://github.com/Eticas-AI/itaca/actions/workflows/lint.yml">
+        <img alt="CI" src="https://github.com/Eticas-AI/itaca/actions/workflows/lint.yml/badge.svg">
     </a>
-        <a href="https://github.com/eticasai/eticas-audit/actions/workflows/unit-tests.yml">
-        <img alt="CI" src="https://github.com/eticasai/eticas-audit/actions/workflows/unit-tests.yml/badge.svg">
+        <a href="https://github.com/Eticas-AI/itaca/actions/workflows/unit-tests.yml">
+        <img alt="CI" src="https://github.com/Eticas-AI/itaca/actions/workflows/unit-tests.yml/badge.svg">
     </a>
-    <a href="https://github.com/eticasai/eticas-audit/blob/master/LICENSE" alt="License">
+    <a href="https://github.com/Eticas-AI/itaca/blob/main/LICENSE" alt="License">
         <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" />
     </a>
 
 
-![Flow calculate bias](https://raw.githubusercontent.com/eticasai/eticas-audit/main/docs/metric_flow.png)
+![Flow calculate bias](docs/metric_flow.png)
 
 <p align="center">
-  <a href="https://eticas.ai/itaca/" target="_blank"> Website</a> •
+  <a href="https://eticas.ai" target="_blank"> Eticas</a> •
   <a href="#-key-features">Key Features</a> •
   <a href="#-installation">Installation</a> •
   <a href="#%EF%B8%8F-metrics">Metrics</a> •
@@ -53,55 +52,9 @@ This framework is designed to audit AI systems comprehensively across all stages
 - **Performance Analysis**: Metrics to assess model performance, accuracy, and recall.
 - **Model Drift Monitoring**: Detect changes in the input data between the training and operational phases, for the whole population and for each underprivileged group.
 
-## 🌟 <span style="background-color:yellow">ITACA: Monitoring & Auditing Platform</span> 🌟
+## 🔌 REST API
 
-
-🟡 Unlock the full potential of Eticas by upgrading to our subscription model! With **ITACA**, our powerful SaaS platform, you can monitor every stage of your model’s lifecycle seamlessly. Easily integrate ITACA into your workflows with our library and API—start optimizing your models today!
-
-- **Audit Subscription** 🔎: Stay compliant with major regulations and laws on bias and fairness.
-
-- [**ITACA Lite** 🛠️](https://eticas.ai/pricing/): Connect to ITACA to monitor your models.
- 
-Learn more about our platform at [🔗 ITACA – Monitoring & Auditing Platform](https://eticas.ai/solutions/).  
-
-
-
-| <img src="https://raw.githubusercontent.com/eticasai/eticas-audit/main/docs/itaca_dash.jpg" width="400" /> | <img src="https://raw.githubusercontent.com/eticasai/eticas-audit/main/docs/itaca_overview.jpg" width="400" /> 
-
-
-## 🧪 Monitor Evaluations
-
-You can use the *Eticas Itaca* API to automatically upload the results of your audits and model evaluations. This enables continuous monitoring of your AI systems' performance and fairness, directly from your workflow.
-
-Make sure to generate your API key from your user panel and set the required environment variables before calling the `upload_audit` function. 
-
-```python
-import os
-
-# Set the base URL for the Itaca API
-os.environ['ITACA_BASE_URL'] = "https://itaca.eticas.ai/api/v1/"
-
-# Get your API Key from the user panel and set it here
-os.environ['ITACA_API_TOKEN'] = "API_KEY"
-
-from eticas.utils.api import upload_audit
-
-# Upload the audit by specifying the department and model IDs
-upload_audit(department_id=id,
-             model_id=id,
-             model=model)
-```
-
-## 📡 Additional API Utilities
-
-Additionally, the following utility functions are available to interact with the API and retrieve useful information:
-
-```python
-get_departments()                # List all available departments
-get_models(department=None)      # List models, filtering by department
-get_audits(model=None)           # Retrieve all audits, filtered by model
-get_audit(audit_id=id)         # Retrieve details of a specific audit
-```
+The same audits can be run over HTTP with the [ITACA API](https://github.com/Eticas-AI/itaca-api), a separate open-source service (Apache 2.0) that wraps this library and can be deployed with Docker.
 
 ## ⚖️ Metrics
 
