@@ -51,7 +51,7 @@ class DisparateImpact(BaseFairnessMetric):
                     column.append(json_groups[g]['columns'][0]['name'])
             if all([c in input_data.columns for c in column]):
                 df_aux = (
-                    input_data.groupby(column)
+                    input_data.groupby(column, observed=False)
                     .agg(
                         **{
                             '# of Applicants': (label_column, 'count'),  # Conteo
@@ -70,6 +70,10 @@ class DisparateImpact(BaseFairnessMetric):
                 # df_aux = df_aux.merge(df_merge, how='right', left_on=column, right_on=column).fillna(0)
 
                 mask = df_aux['# of Applicants'] <= 0
+                # Object dtype so that the 0 below can sit next to the formatted strings:
+                # pandas 3 gives formatted columns a string dtype that refuses numbers.
+                formatted = ['Selection Rate', 'Impact Ratio']
+                df_aux[formatted] = df_aux[formatted].astype(object)
                 df_aux.loc[mask, 'Selection Rate'] = 0
                 df_aux.loc[mask, 'Impact Ratio'] = 0
 

@@ -21,13 +21,12 @@ setup(
     long_description_content_type="text/markdown",
     url="https://github.com/eticasai/eticas-audit",
     install_requires=[
-        "numpy==2.1.2",
-        "pandas==2.2.3",
-        "scikit-learn==1.5.2",
-        "pyarrow==19.0.0",
-        "scipy==1.15.1",
-        "coverage==7.6.10",
-        "requests==2.32.3"
+        "numpy>=2.1.2,<3",
+        "pandas>=2.2.3,<4",
+        "scikit-learn>=1.5.2,<2",
+        "pyarrow>=19.0.0",
+        "scipy>=1.15.1,<2",
+        "requests>=2.32.3,<3"
     ],
     packages=find_packages(include=['eticas', 'eticas.*'])
 )

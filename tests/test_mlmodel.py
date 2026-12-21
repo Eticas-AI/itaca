@@ -113,11 +113,21 @@ class TestMetrics(unittest.TestCase):
     def test_df_norm(self):
         expected = pd.read_pickle('tests/ml_files/result_df_norm.pickle')
         result = self.model.df_results(norm_values=True).reset_index()
+        # Text columns and labels are str with pandas 3 and object in the pickle made
+        # with pandas 2: give the expected frame the result's text dtypes, compare strictly.
+        text = ['group', 'metric', 'attribute', 'stage']
+        expected = expected.astype({c: result[c].dtype for c in text})
+        expected.columns = expected.columns.astype(result.columns.dtype)
         pdt.assert_frame_equal(result, expected)
 
     def test_df(self):
         expected = pd.read_pickle('tests/ml_files/result_df.pickle')
         result = self.model.df_results(norm_values=False).reset_index()
+        # Text columns and labels are str with pandas 3 and object in the pickle made
+        # with pandas 2: give the expected frame the result's text dtypes, compare strictly.
+        text = ['group', 'metric', 'attribute', 'stage']
+        expected = expected.astype({c: result[c].dtype for c in text})
+        expected.columns = expected.columns.astype(result.columns.dtype)
         pdt.assert_frame_equal(result, expected)
 
     def test_json_norm(self):
