@@ -51,7 +51,7 @@ class DisparateImpact(BaseFairnessMetric):
                     column.append(json_groups[g]['columns'][0]['name'])
             if all([c in input_data.columns for c in column]):
                 df_aux = (
-                    input_data.groupby(column)
+                    input_data.groupby(column, observed=False)
                     .agg(
                         **{
                             '# of Applicants': (label_column, 'count'),  # Conteo
